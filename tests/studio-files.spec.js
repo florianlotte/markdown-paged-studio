@@ -82,7 +82,7 @@ test('a document is written as several files: added, renamed, moved, removed, ea
   await expect(names(page)).toHaveText(['document-2.md', 'document.md']);
   await expect(tabs(page).nth(0)).toHaveAttribute('aria-selected', 'true');
   await expect(headings(page)).toHaveText(['Two', 'One']);
-  await tabs(page).nth(0).dragTo(tabs(page).nth(1));
+  await tabs(page).nth(0).dragTo(tabs(page).nth(1), { targetPosition: { x: 12, y: 12 } });
   await expect(names(page)).toHaveText(['document.md', 'document-2.md']);
   await expect(headings(page)).toHaveText(['One', 'Two']);
   // Arrows walk the tabs.
